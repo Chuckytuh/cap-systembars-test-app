@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Awesome Capacitor App</title>
+        <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="format-detection" content="telephone=no" />
+        <meta name="msapplication-tap-highlight" content="no" />
+        <script type="module" src="https://unpkg.com/@ionic/pwa-elements@latest/dist/ionicpwaelements/ionicpwaelements.esm.js"></script>
+        <script nomodule src="https://unpkg.com/@ionic/pwa-elements@latest/dist/ionicpwaelements/ionicpwaelements.js"></script>
+        <link rel="icon" type="image/x-icon" href="./assets/icon/favicon.ico" />
+        <link rel="manifest" href="./manifest.json" />
+        <link rel="stylesheet" href="./css/style.css" />
+        <meta name="theme-color" content="#31d53d" />
+    </head>
+    <body>
+        <div id="app" style="padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); padding-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px)); padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); padding-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px)); min-height: 100vh; box-sizing: border-box;">
+            <header style="background-color: #73b5f6; color: white; padding: 20px; text-align: center;">
+                <h1 style="margin: 0; font-size: 1.5em">Capacitor App</h1>
+            </header>
+            <main style="padding: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                <section>
+                    <h2 style="font-size: 1.2em; margin-bottom: 10px">Safe Area Insets</h2>
+                    <p style="color: #666; margin-bottom: 20px">Live values (updates on rotation/resize):</p>
+                    <div style="margin-bottom: 30px">
+                        <h3 style="font-size: 1em; margin-bottom: 15px; color: #555;">SystemBar Plugin (--safe-area-inset-*)</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
+                            <div style="background-color: #e8f4fd; padding: 15px; border-radius: 8px; border: 2px solid #73b5f6;">
+                                <strong style="display: block; color: #1976d2; margin-bottom: 8px; font-size: 0.9em;">--safe-area-inset-top</strong>
+                                <div id="plugin-inset-top" style="font-size: 1.3em; font-weight: bold; color: #333;">-</div>
+                            </div>
+                            <div style="background-color: #e8f4fd; padding: 15px; border-radius: 8px; border: 2px solid #73b5f6;">
+                                <strong style="display: block; color: #1976d2; margin-bottom: 8px; font-size: 0.9em;">--safe-area-inset-right</strong>
+                                <div id="plugin-inset-right" style="font-size: 1.3em; font-weight: bold; color: #333;">-</div>
+                            </div>
+                            <div style="background-color: #e8f4fd; padding: 15px; border-radius: 8px; border: 2px solid #73b5f6;">
+                                <strong style="display: block; color: #1976d2; margin-bottom: 8px; font-size: 0.9em;">--safe-area-inset-bottom</strong>
+                                <div id="plugin-inset-bottom" style="font-size: 1.3em; font-weight: bold; color: #333;">-</div>
+                            </div>
+                            <div style="background-color: #e8f4fd; padding: 15px; border-radius: 8px; border: 2px solid #73b5f6;">
+                                <strong style="display: block; color: #1976d2; margin-bottom: 8px; font-size: 0.9em;">--safe-area-inset-left</strong>
+                                <div id="plugin-inset-left" style="font-size: 1.3em; font-weight: bold; color: #333;">-</div>
+                            </div>
+                        </div>
+                        <h3 style="font-size: 1em; margin-bottom: 15px; color: #555;">Browser env() Variables</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div style="background-color: #f5f5f5; padding: 15px; border-radius: 8px; border: 1px solid #ddd;">
+                                <strong style="display: block; color: #666; margin-bottom: 8px; font-size: 0.9em;">env(safe-area-inset-top)</strong>
+                                <div id="env-inset-top" style="font-size: 1.3em; font-weight: bold; color: #333;">-</div>
+                            </div>
+                            <div style="background-color: #f5f5f5; padding: 15px; border-radius: 8px; border: 1px solid #ddd;">
+                                <strong style="display: block; color: #666; margin-bottom: 8px; font-size: 0.9em;">env(safe-area-inset-right)</strong>
+                                <div id="env-inset-right" style="font-size: 1.3em; font-weight: bold; color: #333;">-</div>
+                            </div>
+                            <div style="background-color: #f5f5f5; padding: 15px; border-radius: 8px; border: 1px solid #ddd;">
+                                <strong style="display: block; color: #666; margin-bottom: 8px; font-size: 0.9em;">env(safe-area-inset-bottom)</strong>
+                                <div id="env-inset-bottom" style="font-size: 1.3em; font-weight: bold; color: #333;">-</div>
+                            </div>
+                            <div style="background-color: #f5f5f5; padding: 15px; border-radius: 8px; border: 1px solid #ddd;">
+                                <strong style="display: block; color: #666; margin-bottom: 8px; font-size: 0.9em;">env(safe-area-inset-left)</strong>
+                                <div id="env-inset-left" style="font-size: 1.3em; font-weight: bold; color: #333;">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;" />
+                <section>
+                    <h2 style="font-size: 1.2em; margin-bottom: 10px">SystemBars API Controls</h2>
+                    <p style="color: #666; margin-bottom: 20px">Test the SystemBars API methods:</p>
+                    <div id="api-status" style="display: none; padding: 12px 16px; margin-bottom: 20px; border-radius: 4px; border-left: 4px solid #2196f3; background-color: #e3f2fd; color: #1565c0; font-size: 0.95em;"></div>
+                    <div style="margin-bottom: 25px">
+                        <h3 style="font-size: 0.95em; margin-bottom: 12px; color: #555; font-weight: 600;">Set Style</h3>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;">
+                            <button id="btn-style-default" style="padding: 10px 20px; background-color: #9e9e9e; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em; font-weight: 500;">Default</button>
+                            <button id="btn-style-light" style="padding: 10px 20px; background-color: #fdd835; color: #333; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em; font-weight: 500;">Light</button>
+                            <button id="btn-style-dark" style="padding: 10px 20px; background-color: #424242; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em; font-weight: 500;">Dark</button>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 25px">
+                        <h3 style="font-size: 0.95em; margin-bottom: 12px; color: #555; font-weight: 600;">Visibility</h3>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;">
+                            <button id="btn-show-all" style="padding: 10px 20px; background-color: #4caf50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em; font-weight: 500;">Show All</button>
+                            <button id="btn-hide-all" style="padding: 10px 20px; background-color: #f44336; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em; font-weight: 500;">Hide All</button>
+                            <button id="btn-hide-status" style="padding: 10px 20px; background-color: #ff9800; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em; font-weight: 500;">Hide Status Bar</button>
+                            <button id="btn-hide-nav" style="padding: 10px 20px; background-color: #ff9800; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em; font-weight: 500;">Hide Nav Bar</button>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 25px">
+                        <h3 style="font-size: 0.95em; margin-bottom: 12px; color: #555; font-weight: 600;">Animation (iOS Only)</h3>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;">
+                            <button id="btn-anim-fade" style="padding: 10px 20px; background-color: #673ab7; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em; font-weight: 500;">Fade</button>
+                            <button id="btn-anim-none" style="padding: 10px 20px; background-color: #673ab7; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em; font-weight: 500;">None</button>
+                        </div>
+                    </div>
+                </section>
+                <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;" />
+            </main>
+        </div>
+        <script type="module">
+            function showStatus(message, isError = false) {
+                const statusEl = document.getElementById("api-status");
+                statusEl.textContent = message;
+                statusEl.style.display = "block";
+                statusEl.style.backgroundColor = isError ? "#ffebee" : "#e3f2fd";
+                statusEl.style.borderLeftColor = isError ? "#f44336" : "#2196f3";
+                statusEl.style.color = isError ? "#c62828" : "#1565c0";
+                setTimeout(() => { statusEl.style.display = "none"; }, 3000);
+            }
+            document.getElementById("btn-style-default").addEventListener("click", async () => {
+                try { await window.Capacitor.Plugins.SystemBars.setStyle({ style: "DEFAULT" }); showStatus("✓ Style set to DEFAULT"); }
+                catch (e) { showStatus("✗ Error: " + e.message, true); console.error(e); }
+            });
+            document.getElementById("btn-style-light").addEventListener("click", async () => {
+                try { await window.Capacitor.Plugins.SystemBars.setStyle({ style: "LIGHT" }); showStatus("✓ Style set to LIGHT"); }
+                catch (e) { showStatus("✗ Error: " + e.message, true); console.error(e); }
+            });
+            document.getElementById("btn-style-dark").addEventListener("click", async () => {
+                try { await window.Capacitor.Plugins.SystemBars.setStyle({ style: "DARK" }); showStatus("✓ Style set to DARK"); }
+                catch (e) { showStatus("✗ Error: " + e.message, true); console.error(e); }
+            });
+            document.getElementById("btn-show-all").addEventListener("click", async () => {
+                try { await window.Capacitor.Plugins.SystemBars.show(); showStatus("✓ All system bars shown"); }
+                catch (e) { showStatus("✗ Error: " + e.message, true); console.error(e); }
+            });
+            document.getElementById("btn-hide-all").addEventListener("click", async () => {
+                try { await window.Capacitor.Plugins.SystemBars.hide(); showStatus("✓ All system bars hidden"); }
+                catch (e) { showStatus("✗ Error: " + e.message, true); console.error(e); }
+            });
+            document.getElementById("btn-hide-status").addEventListener("click", async () => {
+                try { await window.Capacitor.Plugins.SystemBars.hide({ bar: "StatusBar" }); showStatus("✓ Status bar hidden"); }
+                catch (e) { showStatus("✗ Error: " + e.message, true); console.error(e); }
+            });
+            document.getElementById("btn-hide-nav").addEventListener("click", async () => {
+                try { await window.Capacitor.Plugins.SystemBars.hide({ bar: "NavigationBar" }); showStatus("✓ Navigation bar hidden"); }
+                catch (e) { showStatus("✗ Error: " + e.message, true); console.error(e); }
+            });
+            document.getElementById("btn-anim-fade").addEventListener("click", async () => {
+                try { await window.Capacitor.Plugins.SystemBars.setAnimation({ animation: "FADE" }); showStatus("✓ Animation set to FADE (iOS only)"); }
+                catch (e) { showStatus("✗ Error: " + e.message, true); console.error(e); }
+            });
+            document.getElementById("btn-anim-none").addEventListener("click", async () => {
+                try { await window.Capacitor.Plugins.SystemBars.setAnimation({ animation: "NONE" }); showStatus("✓ Animation set to NONE (iOS only)"); }
+                catch (e) { showStatus("✗ Error: " + e.message, true); console.error(e); }
+            });
+            function updateSafeAreaInsets() {
+                const rootStyle = getComputedStyle(document.documentElement);
+                const pluginTopValue = rootStyle.getPropertyValue("--safe-area-inset-top").trim() || "0px";
+                const pluginRightValue = rootStyle.getPropertyValue("--safe-area-inset-right").trim() || "0px";
+                const pluginBottomValue = rootStyle.getPropertyValue("--safe-area-inset-bottom").trim() || "0px";
+                const pluginLeftValue = rootStyle.getPropertyValue("--safe-area-inset-left").trim() || "0px";
+                document.getElementById("plugin-inset-top").textContent = pluginTopValue;
+                document.getElementById("plugin-inset-right").textContent = pluginRightValue;
+                document.getElementById("plugin-inset-bottom").textContent = pluginBottomValue;
+                document.getElementById("plugin-inset-left").textContent = pluginLeftValue;
+                const envDiv = document.createElement("div");
+                envDiv.style.cssText = "position: fixed; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; opacity: 0; padding-top: env(safe-area-inset-top, 0px); padding-right: env(safe-area-inset-right, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px);";
+                document.body.appendChild(envDiv);
+                const envStyle = window.getComputedStyle(envDiv);
+                const envTopValue = envStyle.paddingTop || "0px";
+                const envRightValue = envStyle.paddingRight || "0px";
+                const envBottomValue = envStyle.paddingBottom || "0px";
+                const envLeftValue = envStyle.paddingLeft || "0px";
+                document.body.removeChild(envDiv);
+                document.getElementById("env-inset-top").textContent = envTopValue;
+                document.getElementById("env-inset-right").textContent = envRightValue;
+                document.getElementById("env-inset-bottom").textContent = envBottomValue;
+                document.getElementById("env-inset-left").textContent = envLeftValue;
+                console.log("Safe Area Insets Comparison:", {
+                    plugin: { top: pluginTopValue, right: pluginRightValue, bottom: pluginBottomValue, left: pluginLeftValue },
+                    browser: { top: envTopValue, right: envRightValue, bottom: envBottomValue, left: envLeftValue }
+                });
+            }
+            window.addEventListener("DOMContentLoaded", updateSafeAreaInsets);
+            window.addEventListener("resize", updateSafeAreaInsets);
+            if (window.screen && window.screen.orientation) {
+                window.screen.orientation.addEventListener("change", function () {
+                    setTimeout(updateSafeAreaInsets, 100);
+                });
+            }
+            window.addEventListener("orientationchange", function () {
+                setTimeout(updateSafeAreaInsets, 100);
+            });
+            
+            updateSafeAreaInsets();
+        </script>
+    </body>
+</html>

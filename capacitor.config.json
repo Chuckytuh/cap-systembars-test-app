@@ -1,0 +1,10 @@
+{
+  "appId": "com.outsystems.apps.jag.cap8test",
+  "appName": "Cap8Test",
+  "webDir": "dist",
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false
+    }
+  }
+}
