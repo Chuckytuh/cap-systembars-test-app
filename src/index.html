@@ -6,8 +6,8 @@
         <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
         <meta name="format-detection" content="telephone=no" />
         <meta name="msapplication-tap-highlight" content="no" />
-        <script type="module" src="https://unpkg.com/@ionic/pwa-elements@latest/dist/ionicpwaelements/ionicpwaelements.esm.js"></script>
-        <script nomodule src="https://unpkg.com/@ionic/pwa-elements@latest/dist/ionicpwaelements/ionicpwaelements.js"></script>
+        <!--<script type="module" src="https://unpkg.com/@ionic/pwa-elements@latest/dist/ionicpwaelements/ionicpwaelements.esm.js"></script>
+        <script nomodule src="https://unpkg.com/@ionic/pwa-elements@latest/dist/ionicpwaelements/ionicpwaelements.js"></script>-->
         <link rel="icon" type="image/x-icon" href="./assets/icon/favicon.ico" />
         <link rel="manifest" href="./manifest.json" />
         <link rel="stylesheet" href="./css/style.css" />
@@ -96,7 +96,7 @@
                 <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;" />
             </main>
         </div>
-        <script type="module">
+        <script>
             function showStatus(message, isError = false) {
                 const statusEl = document.getElementById("api-status");
                 statusEl.textContent = message;
@@ -144,10 +144,10 @@
             });
             function updateSafeAreaInsets() {
                 const rootStyle = getComputedStyle(document.documentElement);
-                const pluginTopValue = rootStyle.getPropertyValue("--safe-area-inset-top").trim() || "0px";
-                const pluginRightValue = rootStyle.getPropertyValue("--safe-area-inset-right").trim() || "0px";
-                const pluginBottomValue = rootStyle.getPropertyValue("--safe-area-inset-bottom").trim() || "0px";
-                const pluginLeftValue = rootStyle.getPropertyValue("--safe-area-inset-left").trim() || "0px";
+                const pluginTopValue = rootStyle.getPropertyValue("--safe-area-inset-top").trim() || "-";
+                const pluginRightValue = rootStyle.getPropertyValue("--safe-area-inset-right").trim() || "-";
+                const pluginBottomValue = rootStyle.getPropertyValue("--safe-area-inset-bottom").trim() || "-";
+                const pluginLeftValue = rootStyle.getPropertyValue("--safe-area-inset-left").trim() || "-";
                 document.getElementById("plugin-inset-top").textContent = pluginTopValue;
                 document.getElementById("plugin-inset-right").textContent = pluginRightValue;
                 document.getElementById("plugin-inset-bottom").textContent = pluginBottomValue;
@@ -156,10 +156,10 @@
                 envDiv.style.cssText = "position: fixed; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; opacity: 0; padding-top: env(safe-area-inset-top, 0px); padding-right: env(safe-area-inset-right, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px);";
                 document.body.appendChild(envDiv);
                 const envStyle = window.getComputedStyle(envDiv);
-                const envTopValue = envStyle.paddingTop || "0px";
-                const envRightValue = envStyle.paddingRight || "0px";
-                const envBottomValue = envStyle.paddingBottom || "0px";
-                const envLeftValue = envStyle.paddingLeft || "0px";
+                const envTopValue = envStyle.paddingTop || "-";
+                const envRightValue = envStyle.paddingRight || "-";
+                const envBottomValue = envStyle.paddingBottom || "-";
+                const envLeftValue = envStyle.paddingLeft || "-";
                 document.body.removeChild(envDiv);
                 document.getElementById("env-inset-top").textContent = envTopValue;
                 document.getElementById("env-inset-right").textContent = envRightValue;
